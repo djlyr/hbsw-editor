@@ -1,9 +1,9 @@
-# yee-editor    
+# hbsw-editor    
 
-![yee-editor](https://i.ibb.co/TTHfZsH/yee.png)
-
-[预览地址](https://ifront.net/yee/)  
-简单的可视化在线编辑器，帮助快速生成包含丰富动画的H5页面
+## V1.2更新内容
+- 调整node版本 = 22
+- 调整node-sass为sass
+- 调整后已经可以运行，方便后续迭代。点在的版本作为基础版本
 
 ## V1.1更新内容
 - 新增特效组件 (src/widgets/effect)

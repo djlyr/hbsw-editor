@@ -40,7 +40,8 @@ export default {
     display: flex;
     height: 100%;
     flex-direction: column;
-    /deep/ .el-tabs__content {
+    
+    ::v-deep .el-tabs__content {
         flex: 1;
         overflow: auto;
     }
