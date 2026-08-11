@@ -5,6 +5,7 @@
 <script>
 import element from '@/mixins/element'
 import event from '@/mixins/event'
+import {isSafeUrl} from '@/utils/url'
 
 function formatElementStyle({width = 'auto', height = 'auto', top = 0, left = 0, angel = 0, zIndex = 1, radius = 0, fontSize = 16, fontWeight = 'normal', color = '#FFF', backgroundColor = 'transparent', animationCount = '1' }) {
     return {
@@ -29,10 +30,12 @@ export default {
     },
     name: 'w-button',
     mixins: [element, event],
+    eventHandlers: ['openUrl'],
     methods: {
         formatElementStyle,
         openUrl(evt, url) {
-            window.open(url)
+            if (!isSafeUrl(url)) return false
+            window.open(url, '_blank', 'noopener,noreferrer')
         }
     }
 }

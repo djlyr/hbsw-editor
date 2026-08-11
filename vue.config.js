@@ -22,7 +22,8 @@ module.exports = {
     publicPath: process.env.NODE_ENV === "production" ? "/static/yee/" : "/",
     devServer: {
         port: 8080,
-        host: "0.0.0.0",
+        // 默认仅监听本机，需要局域网访问时通过 DEV_SERVER_HOST 显式开启
+        host: process.env.DEV_SERVER_HOST || "127.0.0.1",
         proxy: process.env.VUE_APP_DOMAIN
     },
     productionSourceMap: false,
