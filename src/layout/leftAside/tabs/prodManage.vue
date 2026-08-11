@@ -10,6 +10,7 @@
 
 <script>
 import ProdItem from '@/components/prodItem'
+import {cssUrl} from '@/utils/url'
 
 export default {
     name: 'tab-prod-manage',
@@ -56,7 +57,7 @@ export default {
             )
         },
         genProdImg(flag) {
-            return `url(${process.env.VUE_APP_DOMAIN}screenshots/${flag}.png)`
+            return cssUrl(`${process.env.VUE_APP_DOMAIN}screenshots/${encodeURIComponent(flag)}.png`)
         }
     }
 }

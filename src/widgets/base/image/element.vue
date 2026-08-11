@@ -4,6 +4,7 @@
 
 <script>
 import element from '@/mixins/element'
+import {cssUrl} from '@/utils/url'
 
 function formatElementStyle({width = 'auto', height = 'auto', top = 0, left = 0, angel = 0, zIndex = 1, radius = 0, color = '#FFF', animationCount = '1' }, img) {
     return {
@@ -14,7 +15,7 @@ function formatElementStyle({width = 'auto', height = 'auto', top = 0, left = 0,
         top: `${this.calcYAttr(top)}px`, 
         left: `${this.calcXAttr(left)}px`,
         borderRadius: `${radius}px`,
-        backgroundImage: `url(${img})`,
+        backgroundImage: cssUrl(img),
         transform: `rotateZ(${angel}deg)`,
         'animation-iteration-count': `${animationCount}`
     }
