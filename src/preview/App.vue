@@ -17,6 +17,7 @@
 
 <script>
 import Preloader from 'preloader'
+import Debug from '@/utils/debug'
 import FullPage from '@/assets/js/fullpage'
 import {DRAW_RECT_WIDTH, DRAW_RECT_HEIGHT, DEF_METADATA, IS_PROD, LOCAL_STORAGE_KEY} from '@/utils/constant'
 import {formatPageStyle} from '@/utils/style'
@@ -25,15 +26,15 @@ import {ParseImgsFromPages} from '@/utils/images'
 let metaData = window.yee_metadata
 let loader = Preloader({xhrImages: false})
 
-if (IS_PROD) {
-    metaData = metaData || DEF_METADATA
-} else {
+if (!IS_PROD) {
     try {
-        metaData = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY))
+        metaData = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY)) || metaData
     } catch (e) {
-        metaData = metaData || DEF_METADATA
+        Debug.error(e)
     }
 }
+
+metaData = metaData || DEF_METADATA
 
 let imgs = ParseImgsFromPages(metaData.pages)
 imgs.forEach(img => loader.addImage(img))
@@ -49,6 +50,8 @@ export default {
         }
     },
     created() {
+        // 预加载列表为空时 preloader 不会触发 complete，需直接结束 loading
+        if (!imgs.length) return this.onComplete()
         loader.on('complete', this.onComplete)
         loader.load()
     },

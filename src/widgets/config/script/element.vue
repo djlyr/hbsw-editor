@@ -4,6 +4,7 @@
 
 <script>
 import element from '@/mixins/element'
+import Debug from '@/utils/debug'
 
 export default {
     name: 'w-script',
@@ -17,7 +18,7 @@ export default {
         try {
             Function(this.value).call(window)
         } catch(e) {
-            console.error(e.message)
+            Debug.error(e)
         }
     }
 }

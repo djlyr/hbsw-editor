@@ -11,6 +11,7 @@
 
 <script>
 import {mapMutations} from 'vuex'
+import Debug from '@/utils/debug'
 
 export default {
     name: 'prod-item',
@@ -24,15 +25,19 @@ export default {
     methods: {
         ...mapMutations(['setMetadata', 'setElement', 'setPageIndex', 'pushHistory']),
         apply(data) {
+            let metadata
             try {
-                this.setElement(null)
-                this.pushHistory('保存')
-                this.setPageIndex(0)
-                this.setMetadata(JSON.parse(data))
-                this.pushHistory('应用新示例')
+                metadata = JSON.parse(data)
             } catch(e) {
-                this.$message.error(e.message)
+                Debug.error(e)
+                this.$message.error(`示例数据解析失败: ${e.message}`)
+                return false
             }
+            this.setElement(null)
+            this.pushHistory('保存')
+            this.setPageIndex(0)
+            this.setMetadata(metadata)
+            this.pushHistory('应用新示例')
         }
     }
 }
