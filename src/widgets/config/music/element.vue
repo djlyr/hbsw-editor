@@ -7,17 +7,9 @@
 
 <script>
 import element from '@/mixins/element'
+import {createElementStyleFormatter} from '@/utils/style'
 
-function formatElementStyle({width = 30, height = 30, top = 330, left = 15, zIndex = 1000, color = '#000000' }) {
-    return {
-        zIndex,
-        color,
-        width: `${width}px`,
-        height: `${height}px`,
-        top: `${this.calcYAttr(top)}px`, 
-        left: `${this.calcXAttr(left)}px`,
-    }
-}
+const formatElementStyle = createElementStyleFormatter({width: 30, height: 30, top: 330, left: 15, zIndex: 1000, color: '#000000'}, {rawSize: true})
 
 export default {
     name: 'w-music',

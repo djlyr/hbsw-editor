@@ -1,14 +1,13 @@
-import Vue from 'vue'
 import Element from './element.vue'
 import Control from './control.vue'
-import {addEffectElement} from '@/utils/element'
+import registerWidget from '../../register'
+import {EFFECT_CATEGORY} from '@/utils/element'
 
-Vue.component(Element.name, Element)
-Vue.component(Control.name, Control)
-
-addEffectElement({
-    type: Element.name,
+registerWidget({
+    category: EFFECT_CATEGORY,
     name: '下雨',
     icon: 'icon-rain',
-    eData: {type: Element.name, attrCtrl: Control.name, resize: false, 'data-delay': 0, size: 200, styleObj: {width: 375, height: 667, left: 0, top: 0}}
+    element: Element,
+    control: Control,
+    eData: {resize: false, 'data-delay': 0, size: 200, styleObj: {width: 375, height: 667, left: 0, top: 0}}
 })

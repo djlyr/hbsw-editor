@@ -9,11 +9,11 @@
 </template>
 
 <script>
+import control from '@/mixins/control'
+
 export default {
     name: 'w-button-event',
-    props: {
-        element: Object
-    },
+    mixins: [control],
     methods: {
         removeEvt() {
             let ele = this.element

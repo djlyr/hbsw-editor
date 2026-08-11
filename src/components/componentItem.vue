@@ -31,16 +31,7 @@ export default {
 @import "../assets/scss/variables";
 
 .wrap {
-    height: 3.2rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: $clightfont;
-    border: 1px solid $cborder;
-    cursor: pointer;
-    user-select: none;
-    margin-bottom: 1rem;
+    @extend %library-item;
     &:hover {
         color: $chigh;
     }

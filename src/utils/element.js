@@ -1,26 +1,26 @@
 import Debug from './debug'
 
-export let BaseElements = []
-export let EffectElements = []
-export let ConfigElements = []
-let elementIcons = {}
+export const CONFIG_CATEGORY = 'config'
+export const BASE_CATEGORY = 'base'
+export const EFFECT_CATEGORY = 'effect'
 
-export function addConfigElement({type, name, icon, eData}) {
-    ConfigElements.push({type, name, icon, eData})
-    Debug.log(`注册配置组件[${name}]`)
-    elementIcons[type] = icon
+export const ConfigElements = []
+export const BaseElements = []
+export const EffectElements = []
+
+const categories = {
+    [CONFIG_CATEGORY]: {label: '配置', elements: ConfigElements},
+    [BASE_CATEGORY]: {label: '基础', elements: BaseElements},
+    [EFFECT_CATEGORY]: {label: '特效', elements: EffectElements}
 }
 
-export function addBaseElement({type, name, icon, eData}) {
-    BaseElements.push({type, name, icon, eData})
-    Debug.log(`注册基础组件[${name}]`)
-    elementIcons[type] = icon
-}
+const elementIcons = {}
 
-export function addEffectElement({type, name, icon, eData}) {
-    EffectElements.push({type, name, icon, eData})
-    Debug.log(`注册特效组件[${name}]`)
+export function addElement(category, {type, name, icon, eData}) {
+    const {label, elements} = categories[category]
+    elements.push({type, name, icon, eData})
     elementIcons[type] = icon
+    Debug.log(`注册${label}组件[${name}]`)
 }
 
 export function getIconByType(type) {

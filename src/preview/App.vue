@@ -3,49 +3,30 @@
         <main v-if="loading" class="loading">
             <div class="loader"></div>
         </main>
-        <main class="main">
-            <component v-if="metaData.bgm && !loading" :xRatio="xRatio" :yRatio="yRatio" :is="metaData.bgm.type" v-bind="metaData.bgm"/>
-            <component v-if="metaData.script && !loading" :is="metaData.script.type" v-bind="metaData.script"/>
-            <div ref="viewMain" class="wrap">
-                <section v-for="(page, index) in metaData.pages" :key="index" class="page" :style="formatPageStyle(page.style)">
-                    <component v-for="item in page.elements" :xRatio="xRatio" :yRatio="yRatio" :key="item.uid" :is="item.type" v-bind="item"/>
-                </section>
-            </div>
-        </main>
+        <yee-stage v-else :meta-data="metaData" :x-ratio="xRatio" :y-ratio="yRatio" :full-page="true"></yee-stage>
     </div>
 </template>
 
 <script>
 import Preloader from 'preloader'
-import FullPage from '@/assets/js/fullpage'
-import {DRAW_RECT_WIDTH, DRAW_RECT_HEIGHT, DEF_METADATA, IS_PROD, LOCAL_STORAGE_KEY} from '@/utils/constant'
-import {formatPageStyle} from '@/utils/style'
+import YeeStage from '@/modules/stage'
+import viewport from '@/mixins/viewport'
+import {loadMetaData} from '@/utils/metadata'
 import {ParseImgsFromPages} from '@/utils/images'
 
-let metaData = window.yee_metadata
-let loader = Preloader({xhrImages: false})
+const metaData = loadMetaData({preferLocalStorage: true})
+const loader = Preloader({xhrImages: false})
 
-if (IS_PROD) {
-    metaData = metaData || DEF_METADATA
-} else {
-    try {
-        metaData = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY))
-    } catch (e) {
-        metaData = metaData || DEF_METADATA
-    }
-}
-
-let imgs = ParseImgsFromPages(metaData.pages)
-imgs.forEach(img => loader.addImage(img))
+ParseImgsFromPages(metaData.pages).forEach(img => loader.addImage(img))
 
 export default {
+    components: {YeeStage},
+    mixins: [viewport],
     data() {
         return {
             metaData,
             loading: true,
-            progressRatio: 0,
-            xRatio: window.innerWidth / DRAW_RECT_WIDTH,
-            yRatio: window.innerHeight / DRAW_RECT_HEIGHT
+            progressRatio: 0
         }
     },
     created() {
@@ -53,15 +34,8 @@ export default {
         loader.load()
     },
     methods: {
-        formatPageStyle,
         onComplete() {
             this.loading = false
-            this.$nextTick(this.initFullPage)
-        },
-        initFullPage() {
-            new FullPage(this.$refs.viewMain, {
-                animationEnd() {}
-            })
         }
     }
 }
@@ -90,10 +64,6 @@ export default {
 
 .app {
     flex: 1;
-    .main, .wrap, .page {
-        position: relative;
-        height: 100%;
-    }
     .loading {
         position: absolute;
         margin: auto;

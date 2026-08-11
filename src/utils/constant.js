@@ -7,13 +7,15 @@ export const MODE_VIEW = 'view'
 export const IS_PROD = process.env.NODE_ENV === 'production'
 
 export const LOCAL_STORAGE_KEY = 'yee-metadata'
+
+export const DEF_PAGE_STYLE = {backgroundColor: '', backgroundImage: '', backgroundSize: 'cover', backgroundPosition: 'center center', backgroundRepeat: 'no-repeat'}
+
+export function createDefaultPage(style = DEF_PAGE_STYLE) {
+    return {name: '未命名页面', eIndex: 0, style: Object.assign({}, style), elements: []}
+}
+
 export const DEF_METADATA = {
     bgm: null,
     script: null,
-    pages: [{
-        name: '未命名页面',
-        eIndex: 0,
-        style: {backgroundColor: '', backgroundImage: '', backgroundSize: 'cover', backgroundPosition: 'center center',  backgroundRepeat: 'no-repeat'}, 
-        elements: []
-    }]
+    pages: [createDefaultPage()]
 }

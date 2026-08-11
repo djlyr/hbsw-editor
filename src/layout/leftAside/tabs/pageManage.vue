@@ -10,6 +10,7 @@
 <script>
 import {mapGetters, mapMutations} from 'vuex'
 import PageItem from '@/components/pageItem'
+import {createDefaultPage} from '@/utils/constant'
 
 export default {
     name: 'tab-element-manage',
@@ -23,7 +24,7 @@ export default {
         ...mapMutations(['addPage', 'pushHistory']),
         addNewPage() {
             this.pushHistory('新增空白页面')
-            this.addPage({name: '未命名页面', eIndex: 0, style: {backgroundColor: '', backgroundImage: '', backgroundSize: 'cover', backgroundPosition: 'center center',  backgroundRepeat: 'no-repeat'}, elements: []})
+            this.addPage(createDefaultPage())
         }
     }
 }

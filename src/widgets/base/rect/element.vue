@@ -4,23 +4,9 @@
 
 <script>
 import element from '@/mixins/element'
+import {createElementStyleFormatter} from '@/utils/style'
 
-function formatElementStyle({width = 30, height = 30, opacity = 1, top = 0, left = 0, zIndex = 1, radius = 0, backgroundColor = '#FF0000', borderColor = '#FFFFFF', borderWidth = 0, borderStyle = 'solid', animationCount = '1' }) {
-    return {
-        zIndex,
-        opacity,
-        backgroundColor,
-        borderColor,
-        borderStyle,
-        borderRadius: `${radius}px`,
-        borderWidth: `${borderWidth}px`,
-        width: `${this.calcXAttr(width)}px`, 
-        height: `${this.calcYAttr(height)}px`, 
-        top: `${this.calcYAttr(top)}px`,
-        left: `${this.calcXAttr(left)}px`,
-        'animation-iteration-count': `${animationCount}`
-    }
-}
+const formatElementStyle = createElementStyleFormatter({width: 30, height: 30, opacity: 1, top: 0, left: 0, zIndex: 1, radius: 0, backgroundColor: '#FF0000', borderColor: '#FFFFFF', borderWidth: 0, borderStyle: 'solid', animationCount: '1'})
 
 export default {
     name: 'w-rect',
