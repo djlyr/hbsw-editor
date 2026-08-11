@@ -24,3 +24,4 @@ pnpm-debug.log*
 *.sw?
 . n o d e _ m o d u l e s  
  
+/coverage
