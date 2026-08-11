@@ -1,3 +1,5 @@
+import Debug from '@/utils/debug'
+
 export default {
     props: {
         eventObj: {
@@ -12,7 +14,15 @@ export default {
             if (!event || this.isEditMode) return ret
             let {type, name, value} = event
             ret[type] = function(evt) {
-                Function('evt', 'name', 'value', `this[name](evt, value)`).call(self, evt, name, value)
+                if (typeof self[name] !== 'function') {
+                    Debug.error(`事件处理方法[${name}]不存在`)
+                    return false
+                }
+                try {
+                    self[name](evt, value)
+                } catch(e) {
+                    Debug.error(e)
+                }
             }
             return ret
         }

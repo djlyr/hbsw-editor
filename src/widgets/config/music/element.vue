@@ -7,6 +7,7 @@
 
 <script>
 import element from '@/mixins/element'
+import Debug from '@/utils/debug'
 
 function formatElementStyle({width = 30, height = 30, top = 330, left = 15, zIndex = 1000, color = '#000000' }) {
     return {
@@ -34,13 +35,21 @@ export default {
     methods: {
         formatElementStyle,
         play() {
-            if (this.isEditMode) return false
-            this.$refs.audio.play()
+            const {isEditMode, $refs: {audio}} = this
+            if (isEditMode || !audio) return false
+            const played = audio.play()
+            if (played && played.catch) {
+                played.catch(e => {
+                    Debug.error(e)
+                    this.playing = false
+                })
+            }
             this.playing = true
         },
         pause() {
-            if (this.isEditMode) return false
-            this.$refs.audio.pause()
+            const {isEditMode, $refs: {audio}} = this
+            if (isEditMode || !audio) return false
+            audio.pause()
             this.playing = false
         },
         switchPlayStatus() {

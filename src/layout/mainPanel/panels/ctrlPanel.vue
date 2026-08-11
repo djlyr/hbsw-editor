@@ -32,6 +32,7 @@
 <script>
 import QRCode from 'qrcode'
 import {mapGetters, mapMutations} from 'vuex'
+import Debug from '@/utils/debug'
 import {LOCAL_STORAGE_KEY, IS_PROD} from '@/utils/constant'
 
 export default {
@@ -89,32 +90,42 @@ export default {
             this.curEle.styleObj.zIndex --
         },
         preview() {
-            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(this.metadata))
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(this.metadata))
+            } catch(e) {
+                Debug.error(e)
+                this.$message.error(`预览数据写入失败: ${e.message}`)
+                return false
+            }
             window.open('/preview')
         },
         genQrcode(url) {
-            console.log(url)
+            Debug.log(url)
             this.showPreviewVisiable = true
             setTimeout(() => {
                 QRCode.toCanvas(this.$refs.qrcode, url, error => {
-                    if (error) console.log(error)
+                    if (error) {
+                        Debug.error(error)
+                        this.showPreviewVisiable = false
+                        this.$message.error(`预览二维码生成失败: ${error.message}`)
+                    }
                 })
             })
         },
         save() {
             this.$refs["form"].validate(valid => {
-                if (valid) {
-                    this.saveForm.content = JSON.stringify(this.metadata)
-                    this.axios.post('/yee-save', this.saveForm).then(
-                        (hash) => {
-                            this.saveDialogVisible = false         
-                            setTimeout(() => this.genQrcode(`${window.location.origin}${hash}`), 100)
-                        },
-                        ({ msg }) => {
-                            this.$message.error(msg)
-                        }
-                    );
-                }
+                if (!valid) return false
+                this.saveForm.content = JSON.stringify(this.metadata)
+                this.axios.post('/yee-save', this.saveForm).then(
+                    (hash) => {
+                        this.saveDialogVisible = false
+                        setTimeout(() => this.genQrcode(`${window.location.origin}${hash}`), 100)
+                    },
+                    (err = {}) => {
+                        Debug.error(err)
+                        this.$message.error(err.msg || '保存失败')
+                    }
+                );
             })
         }
     }

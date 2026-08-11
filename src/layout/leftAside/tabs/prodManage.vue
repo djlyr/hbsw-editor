@@ -30,16 +30,17 @@ export default {
             ({list, count}) => {
                 this.count = count
                 this.prodList = list
-            }
+            },
+            this.onFetchError
         )
     },
     methods: {
         fetchList() {
-            return this.axios.get("/yee-list", {params: this.queryForm}).catch(
-                ({msg}) => {
-                    this.$message.error(msg)
-                }
-            )
+            return this.axios.get("/yee-list", {params: this.queryForm})
+        },
+        onFetchError({msg} = {}) {
+            this.nomore = true
+            this.$message.error(msg || '获取列表失败')
         },
         loadList() {
             const {count, prodList} = this
@@ -52,6 +53,10 @@ export default {
                 ({list, count}) => {
                     this.count = count
                     this.prodList = prodList.concat(list)
+                },
+                (err) => {
+                    this.queryForm.pageno--
+                    this.onFetchError(err)
                 }
             )
         },

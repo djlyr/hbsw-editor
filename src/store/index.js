@@ -9,6 +9,17 @@ Vue.use(Vuex)
 
 let metadata = window.yee_metadata || DEF_METADATA
 
+function applyHistory(state, index) {
+    const history = state.histories[index]
+    if (!history) {
+        Debug.error(`HISTORY[${index}]不存在`)
+        return
+    }
+    state.currentElement = null
+    state.currentHistoryIndex = index
+    state.metadata = Clone(history.data)
+}
+
 const Store = new Vuex.Store({
     state: {
         metadata,
@@ -82,14 +93,10 @@ const Store = new Vuex.Store({
             state.currentPageIndex = index
         },
         setHistoryIndexPlus(state) {
-            state.currentElement = null
-            state.currentHistoryIndex++
-            state.metadata = Clone(state.histories[state.currentHistoryIndex].data)
+            applyHistory(state, state.currentHistoryIndex + 1)
         },
         setHistoryIndexMinus(state) {
-            state.currentElement = null
-            state.currentHistoryIndex--
-            state.metadata = Clone(state.histories[state.currentHistoryIndex].data)
+            applyHistory(state, state.currentHistoryIndex - 1)
         },
         pushHistory(state, desc) {
             const data = Clone(state.metadata)
@@ -116,6 +123,10 @@ const Store = new Vuex.Store({
                 const {currentPageIndex, metadata} = state
                 const elements = metadata.pages[currentPageIndex].elements
                 const ind = elements.findIndex(ele => ele === data)
+                if (ind === -1) {
+                    Debug.error(`待删除组件[${data.uid}]不存在于当前页`)
+                    return
+                }
                 elements.splice(ind, 1)
             }
             state.currentElement = null
