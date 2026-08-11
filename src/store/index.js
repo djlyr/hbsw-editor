@@ -3,11 +3,12 @@ import Vuex from 'vuex'
 import Debug from '@/utils/debug'
 import Clone from '@/utils/clone'
 
-import {MODE_EDIT, DEF_METADATA} from '@/utils/constant'
+import {MODE_EDIT} from '@/utils/constant'
+import {loadMetaData} from '@/utils/metadata'
 
 Vue.use(Vuex)
 
-let metadata = window.yee_metadata || DEF_METADATA
+let metadata = loadMetaData()
 
 const Store = new Vuex.Store({
     state: {

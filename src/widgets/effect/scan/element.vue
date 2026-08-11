@@ -6,16 +6,10 @@
 
 <script>
 import element from '@/mixins/element'
+import {EFFECT_STYLE_DEFAULTS} from '@/mixins/particles'
+import {createElementStyleFormatter} from '@/utils/style'
 
-function formatElementStyle({width = 375, height = 667, top = 0, left = 0, zIndex = 1 }) {
-    return {
-        zIndex,
-        width: `${this.calcXAttr(width)}px`, 
-        height: `${this.calcYAttr(height)}px`, 
-        top: `${this.calcYAttr(top)}px`,
-        left: `${this.calcXAttr(left)}px`
-    }
-}
+const formatElementStyle = createElementStyleFormatter(EFFECT_STYLE_DEFAULTS)
 
 export default {
     name: 'w-scan',

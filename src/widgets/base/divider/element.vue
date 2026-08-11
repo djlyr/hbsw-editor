@@ -4,19 +4,9 @@
 
 <script>
 import element from '@/mixins/element'
+import {createElementStyleFormatter} from '@/utils/style'
 
-function formatElementStyle({width = 375, height = 1, top = 0, left = 0, zIndex = 1, radius = 0, backgroundColor = '#000000', animationCount = '1' }) {
-    return {
-        zIndex,
-        backgroundColor,
-        borderRadius: `${radius}px`,
-        width: `${this.calcXAttr(width)}px`, 
-        height: `${this.calcYAttr(height)}px`, 
-        top: `${this.calcYAttr(top)}px`, 
-        left: `${this.calcXAttr(left)}px`,
-        'animation-iteration-count': `${animationCount}`
-    }
-}
+const formatElementStyle = createElementStyleFormatter({width: 375, height: 1, top: 0, left: 0, zIndex: 1, radius: 0, backgroundColor: '#000000', animationCount: '1'})
 
 export default {
     name: 'w-divider',

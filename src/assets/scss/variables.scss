@@ -41,3 +41,48 @@ $csecondary: #323232;
 $cborder: #505152;
 $chigh: #F9AD15;
 $clightfont: #A8A8A8;
+
+// 组件库/动画库中的卡片
+%library-item {
+    height: 3.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: $clightfont;
+    border: 1px solid $cborder;
+    cursor: pointer;
+    user-select: none;
+    margin-bottom: 1rem;
+}
+
+// 页面/图层列表中的一行
+%list-item {
+    height: 2rem;
+    display: flex;
+    padding: 0 0.5rem;
+    box-sizing: border-box;
+    align-items: center;
+    color: $clightfont;
+    background-color: $csecondary;
+    border-bottom: $cborder 1px solid;
+    cursor: pointer;
+    &:first-child {
+        border-top: $cborder 1px solid;
+    }
+    &.selected {
+        background-color: rgba($chigh, 0.14);
+    }
+    .txt {
+        margin-left: 1rem;
+        font-size: 0.6rem;
+    }
+    .right {
+        margin-left: auto;
+        span {
+            margin: 0 4px;
+            font-size: 0.8rem;
+            color: $chigh;
+        }
+    }
+}

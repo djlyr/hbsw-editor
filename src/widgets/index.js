@@ -1,3 +1,5 @@
+// 属性面板公共片段
+import './common'
 // 全局组件
 import './config/music'
 import './config/script'
@@ -12,4 +14,3 @@ import './effect/scan'
 import './effect/snow'
 import './effect/rain'
 import './effect/custom'
-

@@ -47,32 +47,6 @@ export default {
 @import "../assets/scss/variables";
 
 .wrap {
-    height: 2rem;
-    display: flex;
-    padding: 0 0.5rem;
-    box-sizing: border-box;
-    align-items: center;
-    color: $clightfont;
-    background-color: $csecondary;
-    border-bottom: $cborder 1px solid;
-    cursor: pointer;
-    &:first-child {
-        border-top: $cborder 1px solid;
-    }
-    &.selected {
-        background-color: rgba($chigh, 0.14);
-    }
-    .txt {
-        margin-left: 1rem;
-        font-size: 0.6rem;
-    }
-    .right {
-        margin-left: auto;
-        span {
-            margin: 0 4px;
-            font-size: 0.8rem;
-            color: $chigh;
-        }
-    }
+    @extend %list-item;
 }
 </style>
